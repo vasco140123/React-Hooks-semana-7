@@ -1,0 +1,598 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ──────────────────────────────────────────────
+   Dark Theme (default — matches :root)
+   ────────────────────────────────────────────── */
+:root {
+  --bg: linear-gradient(135deg, #0f172a 0%, #1a0f2e 100%);
+  --bg-solid: #0f172a;
+  --surface: #1a2847;
+  --surface-alt: #1f3a52;
+  --text: #e8f0ff;
+  --text-secondary: #b8c5d6;
+  --muted: #7a8fa6;
+  --accent: #7c3aed;
+  --accent-hover: #a855f7;
+  --accent-light: #c084fc;
+  --secondary: #06b6d4;
+  --secondary-hover: #22d3ee;
+  --border: #2d3f52;
+  --error: #f43f5e;
+  --success-bg: #06b48f;
+  --success-text: #e0f2fe;
+  --success-glow: rgba(6, 180, 143, 0.2);
+  --card-bg: linear-gradient(135deg, rgba(26, 40, 71, 0.8) 0%, rgba(31, 58, 82, 0.6) 100%);
+  --input-bg: rgba(26, 40, 71, 0.4);
+  --input-focus-bg: rgba(26, 40, 71, 0.7);
+  --render-bg: rgba(31, 58, 82, 0.5);
+  --shadow-sm: rgba(0, 0, 0, 0.3);
+  --shadow-accent: rgba(124, 58, 237, 0.2);
+  --btn-text: #ffffff;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg-solid);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ──────────────────────────────────────────────
+   Dark Theme (explicit class on <html>)
+   ────────────────────────────────────────────── */
+.theme-dark {
+  --bg: linear-gradient(135deg, #0f172a 0%, #1a0f2e 100%);
+  --bg-solid: #0f172a;
+  --surface: #1a2847;
+  --surface-alt: #1f3a52;
+  --text: #e8f0ff;
+  --text-secondary: #b8c5d6;
+  --muted: #7a8fa6;
+  --accent: #a855f7;
+  --accent-hover: #c084fc;
+  --accent-light: #c084fc;
+  --border: #2d3f52;
+  --card-bg: linear-gradient(135deg, rgba(26, 40, 71, 0.8) 0%, rgba(31, 58, 82, 0.6) 100%);
+  --input-bg: rgba(26, 40, 71, 0.4);
+  --input-focus-bg: rgba(26, 40, 71, 0.7);
+  --render-bg: rgba(31, 58, 82, 0.5);
+  --shadow-sm: rgba(0, 0, 0, 0.3);
+  --shadow-accent: rgba(124, 58, 237, 0.2);
+  --btn-text: #ffffff;
+}
+
+/* ──────────────────────────────────────────────
+   Light Theme — todo claro, botones y aspecto
+   ────────────────────────────────────────────── */
+.theme-light {
+  --bg: linear-gradient(135deg, #f0f4ff 0%, #e8e0f7 100%);
+  --bg-solid: #f5f7ff;
+  --surface: #ffffff;
+  --surface-alt: #f0ecff;
+  --text: #1a1d2e;
+  --text-secondary: #4a5068;
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-light: #8b5cf6;
+  --secondary: #0891b2;
+  --secondary-hover: #0e7490;
+  --border: #d1d5e8;
+  --error: #dc2626;
+  --success-bg: #059669;
+  --success-text: #064e3b;
+  --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 236, 255, 0.9) 100%);
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-focus-bg: rgba(255, 255, 255, 1);
+  --render-bg: rgba(240, 236, 255, 0.6);
+  --shadow-sm: rgba(0, 0, 0, 0.06);
+  --shadow-accent: rgba(124, 58, 237, 0.1);
+  --btn-text: #ffffff;
+}
+
+/* ──────────────────────────────────────────────
+   Layout
+   ────────────────────────────────────────────── */
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  position: relative;
+}
+
+/* ──────────────────────────────────────────────
+   Header
+   ────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  animation: slideDown 0.6s ease-out;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ──────────────────────────────────────────────
+   Table of Contents / Navigation
+   ────────────────────────────────────────────── */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  padding: 1rem;
+  background: rgba(124, 58, 237, 0.05);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.toc a {
+  color: var(--accent-light);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  font-weight: 500;
+}
+
+.toc a:hover {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ──────────────────────────────────────────────
+   Cards
+   ────────────────────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 32px var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.08), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 48px var(--shadow-accent);
+  transform: translateY(-4px);
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--accent-light), var(--secondary-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ──────────────────────────────────────────────
+   Hints & Metrics
+   ────────────────────────────────────────────── */
+.hint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(6, 182, 212, 0.08);
+  border-left: 3px solid var(--secondary);
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.hint code {
+  background: rgba(124, 58, 237, 0.15);
+  padding: 0.2em 0.45em;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: var(--accent-light);
+}
+
+.metric {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(124, 58, 237, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ──────────────────────────────────────────────
+   Buttons & Inputs
+   ────────────────────────────────────────────── */
+.btn-row,
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow-accent);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.35);
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--secondary-hover) 100%);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.link-btn {
+  background: none;
+  color: var(--accent-light);
+  padding: 0;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+.link-btn:hover {
+  color: var(--accent);
+  transform: translateX(2px);
+  box-shadow: none;
+  background: none;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--input-focus-bg);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ──────────────────────────────────────────────
+   Forms
+   ────────────────────────────────────────────── */
+form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+form label span.error {
+  display: block;
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* ──────────────────────────────────────────────
+   Lists
+   ────────────────────────────────────────────── */
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.user-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s ease;
+}
+
+.user-list.compact li:last-child {
+  border-bottom: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ──────────────────────────────────────────────
+   Render Box & Info Boxes
+   ────────────────────────────────────────────── */
+.render-box {
+  background: var(--render-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  font-family: 'Inter', monospace;
+  font-size: 0.85rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.error {
+  color: var(--error);
+}
+
+.success {
+  background: linear-gradient(135deg, rgba(6, 180, 143, 0.12) 0%, rgba(6, 182, 212, 0.08) 100%);
+  color: var(--text);
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--success-bg);
+  box-shadow: 0 4px 12px rgba(6, 180, 143, 0.1);
+  transition: all 0.3s ease;
+}
+
+.success pre {
+  margin: 0.75rem 0 1rem;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+/* ──────────────────────────────────────────────
+   Destination Detail (Paso 4)
+   ────────────────────────────────────────────── */
+.destination-detail {
+  background: var(--render-bg);
+  padding: 1.25rem;
+  border-radius: 12px;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  animation: fadeIn 0.3s ease-out;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.destination-detail h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent-light);
+}
+
+.destination-detail p {
+  margin: 0.4rem 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ──────────────────────────────────────────────
+   Footer
+   ────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  background: rgba(124, 58, 237, 0.05);
+  border-radius: 12px;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ──────────────────────────────────────────────
+   Scrollbar
+   ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(124, 58, 237, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--accent-hover), var(--secondary-hover));
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+}
+
+/* ──────────────────────────────────────────────
+   Animations
+   ────────────────────────────────────────────── */
+* {
+  scroll-behavior: smooth;
+}
+
+main > * {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation for multiple cards */
+main .card:nth-child(1) { animation-delay: 0.1s; }
+main .card:nth-child(2) { animation-delay: 0.2s; }
+main .card:nth-child(3) { animation-delay: 0.3s; }
+main .card:nth-child(4) { animation-delay: 0.4s; }
+main .card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Glowing accent effect */
+.accent-glow {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+}
+
+/* List items animation */
+.user-list li {
+  animation: slideIn 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Responsive
+   ────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .app-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+
+  .header-meta {
+    text-align: center;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .toc {
+    justify-content: center;
+  }
+
+  .btn-row {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}
